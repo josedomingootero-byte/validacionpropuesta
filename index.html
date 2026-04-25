@@ -1,0 +1,145 @@
+<style>
+    :root {
+        --primary: #003876;
+        --accent: #f59e0b;
+        --bg-panel: #f1f5f9;
+        --success: #16a34a;
+        --danger: #dc2626;
+    }
+    .sim-lab {
+        font-family: 'Segoe UI', sans-serif;
+        max-width: 950px;
+        margin: auto;
+        border: 3px solid var(--primary);
+        border-radius: 15px;
+        background: white;
+        overflow: hidden;
+    }
+    .sim-header { background: var(--primary); color: white; padding: 15px; text-align: center; }
+    .sim-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; }
+    
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: bold; font-size: 0.85rem; color: var(--primary); margin-bottom: 5px; }
+    select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; }
+
+    .validation-display {
+        background: var(--bg-panel);
+        border-radius: 10px;
+        padding: 20px;
+        border: 2px solid #cbd5e1;
+        display: flex;
+        flex-direction: column;
+    }
+    .status-header { font-weight: bold; font-size: 1rem; margin-bottom: 15px; text-align: center; }
+    .check-row { 
+        padding: 10px; 
+        margin-bottom: 8px; 
+        border-radius: 5px; 
+        font-size: 0.85rem; 
+        display: flex; 
+        align-items: center; 
+        gap: 10px; 
+        background: white;
+        border-left: 5px solid #ccc;
+    }
+    .is-valid { border-left-color: var(--success); background: #f0fdf4; }
+    .is-invalid { border-left-color: var(--danger); background: #fef2f2; }
+
+    .btn-main {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 15px;
+        width: 100%;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+    .btn-main:hover { background: #d97706; }
+</style>
+
+<div class="sim-lab">
+    <div class="sim-header"><h3 style="margin:0">Laboratorio: Validación de Propuestas de Mejora</h3></div>
+    <div class="sim-body">
+        <div class="controls">
+            <div class="field">
+                <label>(1) Entidad y Problema:</label>
+                <select id="v1">
+                    <option value="0">-- Seleccione --</option>
+                    <option value="A">Hacienda: Cuellos de botella y trámites manuales.</option>
+                    <option value="B">Salud: Desperdicio y vencimiento de insumos.</option>
+                    <option value="C">Servicio Civil: Servidores sin poder de decisión.</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>(2) Tendencia Administrativa:</label>
+                <select id="v2">
+                    <option value="0">-- Seleccione --</option>
+                    <option value="A">Reingeniería de Procesos</option>
+                    <option value="B">Just in Time (JIT)</option>
+                    <option value="C">Empowerment</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>(3) Implementación y Plazo:</label>
+                <select id="v3">
+                    <option value="0">-- Seleccione --</option>
+                    <option value="A">Digitalización integral en 6 meses.</option>
+                    <option value="B">Optimización logística en 3 meses.</option>
+                    <option value="C">Capacitación y delegación en 4 meses.</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>(4) Impacto Ciudadano:</label>
+                <select id="v4">
+                    <option value="0">-- Seleccione --</option>
+                    <option value="A">Reducción tiempos de espera del contribuyente.</option>
+                    <option value="B">Eficiencia en el gasto de medicamentos.</option>
+                    <option value="C">Agilidad en resolución de PQRS.</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>(5) Riesgo y Mitigación:</label>
+                <select id="v5">
+                    <option value="0">-- Seleccione --</option>
+                    <option value="A">Brecha digital / Capacitación tecnológica.</option>
+                    <option value="B">Falla proveedores / Cláusulas de cumplimiento.</option>
+                    <option value="C">Abuso de poder / Auditorías aleatorias.</option>
+                </select>
+            </div>
+            <button class="btn-main" onclick="validarPropuesta()">CALIFICAR COHERENCIA</button>
+        </div>
+
+        <div class="validation-display">
+            <div id="status-title" class="status-header">Resultado del Análisis</div>
+            <div id="results-list">
+                <p style="text-align:center; color:#64748b; font-size:0.9rem;">Construye tu propuesta para ver la validación técnica.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function validarPropuesta() {
+        const v = [
+            document.getElementById('v1').value,
+            document.getElementById('v2').value,
+            document.getElementById('v3').value,
+            document.getElementById('v4').value,
+            document.getElementById('v5').value
+        ];
+
+        if (v.includes("0")) {
+            alert("Debe completar los 5 campos para validar la propuesta.");
+            return;
+        }
+
+        const list = document.getElementById('results-list');
+        list.innerHTML = "";
+        
+        const labels = ["Problema/Tendencia", "Tendencia/Plan", "Plan/Impacto", "Impacto/Riesgo"];
+        let aciertos = 0;
+
+        for(
